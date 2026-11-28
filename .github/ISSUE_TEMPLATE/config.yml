@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://json.schemastore.org/github-issue-config.json
 blank_issues_enabled: true
 contact_links:
-  - name: Scoop Community Support
-    url: https://github.com/ScoopInstaller/Scoop/discussions
-    about: Please ask Scoop related questions here.
+  - name: chu0n bucket support
+    url: https://github.com/chu0n/scoop-chu0n/discussions
+    about: Please ask questions about this bucket here.
