@@ -14,7 +14,7 @@
     },
     "pre_install": [
         "# When persist data exists (update/reinstall), delete freshly extracted copies of persisted dirs so scoop does not park them as *.original backups",
-        "foreach ($d in @('home','usr','etc','var','ucrt64','mingw64','mingw32','clang64','clangarm64','opt')) {",
+        "foreach ($d in @('home','usr','etc','var','ucrt64','mingw64','mingw32','clang64','clangarm64','opt','tmp')) {",
         "    if ((Test-Path \"$persist_dir\\$d\") -and (Test-Path \"$dir\\$d\")) { Remove-Item -LiteralPath \"$dir\\$d\" -Recurse -Force }",
         "}"
     ],
@@ -91,7 +91,8 @@
         "mingw32",
         "clang64",
         "clangarm64",
-        "opt"
+        "opt",
+        "tmp"
     ],
     "checkver": {
         "url": "https://github.com/msys2/msys2-installer/releases",

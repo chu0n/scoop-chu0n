@@ -13,71 +13,71 @@
     },
     "pre_install": [
         "# When persist data exists (update/reinstall), delete freshly extracted copies of persisted dirs so scoop does not park them as *.original backups",
-        "foreach ($d in @('home','usr','etc','var','ucrt64','mingw64','mingw32','clang64','clangarm64','opt')) {",
+        "foreach ($d in @('home','usr','etc','var','ucrt64','mingw64','mingw32','clang64','clangarm64','opt','tmp')) {",
         "    if ((Test-Path \"$persist_dir\\$d\") -and (Test-Path \"$dir\\$d\")) { Remove-Item -LiteralPath \"$dir\\$d\" -Recurse -Force }",
         "}"
     ],
     "bin": [
         [
             "msys2_shell.cmd",
-            "msys2",
+            "msys2-nightly",
             "-msys2 -defterm -here -no-start"
         ],
         [
             "msys2_shell.cmd",
-            "mingw",
+            "mingw-nightly",
             "-mingw -defterm -here -full-path -no-start"
         ],
         [
             "msys2_shell.cmd",
-            "mingw32",
+            "mingw32-nightly",
             "-mingw32 -defterm -here -full-path -no-start"
         ],
         [
             "msys2_shell.cmd",
-            "mingw64",
+            "mingw64-nightly",
             "-mingw64 -defterm -here -full-path -no-start"
         ],
         [
             "msys2_shell.cmd",
-            "clang64",
+            "clang64-nightly",
             "-clang64 -defterm -here -full-path -no-start"
         ],
         [
             "msys2_shell.cmd",
-            "clangarm64",
+            "clangarm64-nightly",
             "-clangarm64 -defterm -here -full-path -no-start"
         ],
         [
             "msys2_shell.cmd",
-            "ucrt64",
+            "ucrt64-nightly",
             "-ucrt64 -defterm -here -full-path -no-start"
         ]
     ],
     "shortcuts": [
         [
             "msys2.exe",
-            "MSYS2"
+            "MSYS2 Nightly"
         ],
         [
             "mingw32.exe",
-            "MinGW32"
+            "MinGW32 Nightly"
         ],
         [
             "mingw64.exe",
-            "MinGW64"
+            "MinGW64 Nightly"
         ],
         [
             "clang64.exe",
-            "Clang64"
+            "Clang64 Nightly"
         ],
         [
             "clangarm64.exe",
-            "ClangArm64"
+            "ClangArm64 Nightly"
         ],
         [
             "ucrt64.exe",
-            "UCRT64"
+            "UCRT64 Nightly"
         ]
     ],
     "persist": [
@@ -90,7 +90,8 @@
         "mingw32",
         "clang64",
         "clangarm64",
-        "opt"
+        "opt",
+        "tmp"
     ],
     "checkver": {
         "url": "https://api.github.com/repos/msys2/msys2-installer/releases/tags/nightly-x86_64",
